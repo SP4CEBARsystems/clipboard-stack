@@ -10,11 +10,24 @@ showIndicator()
 
 #Persistent
 OnClipboardChange("pushClipboardToRegister")
+OnExit("ExitFunc")
 return
 
-!c::copyToRegister()
-!v::popFromRegister()
-; ^v::pasteFromRegister()s
+ExitFunc(ExitReason, ExitCode) {
+    send {alt up}
+}
+
+!c::
+  copyToRegister()
+  send {alt up}
+return
+
+!v::
+  popFromRegister()
+  send {alt up}
+return
+
+; ^v::pasteFromRegister()
 
 pushClipboardToRegister()
 {
